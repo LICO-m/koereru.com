@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOERERU - コーポレートサイト リニューアルイメージ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --orange: #E8440A;
+  --black: #111111;
+  --dark: #222222;
+  --mid: #555555;
+  --light: #999999;
+  --border: #E8E8E8;
+  --bg: #F7F7F7;
+  --white: #FFFFFF;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Noto Sans JP', sans-serif; color: var(--black); background: var(--white); overflow-x: hidden; font-size: 15px; line-height: 1.7; }
+
+/* BANNER */
+.banner {
+  background: var(--black); color: rgba(255,255,255,0.7);
+  text-align: center; padding: 10px 20px; font-size: 11px; letter-spacing: 1.5px;
+  font-family: 'Montserrat', sans-serif; font-weight: 500;
+}
+.banner span { color: var(--orange); }
+
+/* HEADER */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.97); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 68px;
+}
+.logo {
+  font-family: 'Montserrat', sans-serif; font-weight: 900;
+  font-size: 20px; letter-spacing: 3px; color: var(--black);
+}
+nav { display: flex; gap: 36px; align-items: center; }
+nav a {
+  color: var(--mid); text-decoration: none; font-size: 13px;
+  font-weight: 500; letter-spacing: 0.5px; transition: color 0.2s;
+  font-family: 'Montserrat', sans-serif;
+}
+nav a:hover { color: var(--black); }
+.header-cta {
+  background: var(--orange); color: white; padding: 10px 22px;
+  font-size: 12px; font-weight: 700; text-decoration: none; letter-spacing: 0.5px;
+  font-family: 'Montserrat', sans-serif; transition: opacity 0.2s;
+}
+.header-cta:hover { opacity: 0.85; }
+
+/* HERO */
+.hero {
+  min-height: 92vh; display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; padding: 0 48px 0 80px; gap: 60px;
+  background: var(--white); position: relative; overflow: hidden;
+}
+.hero::after {
+  content: 'KOERERU'; position: absolute; right: -20px; bottom: -40px;
+  font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 200px;
+  color: rgba(0,0,0,0.03); letter-spacing: -10px; pointer-events: none; line-height: 1;
+}
+.hero-left { position: relative; z-index: 1; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--border); padding: 6px 14px; margin-bottom: 32px;
+  font-size: 11px; font-weight: 600; letter-spacing: 2px; color: var(--mid);
+  font-family: 'Montserrat', sans-serif;
+}
+.hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--orange); border-radius: 50%; }
+.hero h1 {
+  font-size: clamp(32px, 3.5vw, 52px); font-weight: 900; line-height: 1.25;
+  color: var(--black); margin-bottom: 20px; letter-spacing: -1px;
+}
+.hero h1 em { font-style: normal; color: var(--orange); }
+.hero-desc {
+  font-size: 15px; color: var(--mid); line-height: 1.9; margin-bottom: 40px; max-width: 480px;
+}
+.hero-actions { display: flex; gap: 14px; align-items: center; }
+.btn-main {
+  background: var(--black); color: white; padding: 15px 32px;
+  font-size: 13px; font-weight: 700; text-decoration: none;
+  font-family: 'Montserrat', sans-serif; letter-spacing: 0.5px;
+  transition: background 0.2s;
+}
+.btn-main:hover { background: var(--orange); }
+.btn-ghost {
+  color: var(--black); font-size: 13px; font-weight: 600; text-decoration: none;
+  font-family: 'Montserrat', sans-serif; letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--black); padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.btn-ghost:hover { color: var(--orange); border-color: var(--orange); }
+
+/* HERO RIGHT - 数値ビジュアル */
+.hero-right {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; position: relative; z-index: 1;
+}
+.stat-card {
+  background: var(--bg); padding: 32px 28px;
+  border-top: 2px solid var(--border); transition: border-color 0.2s;
+}
+.stat-card:hover { border-color: var(--orange); }
+.stat-card.accent { background: var(--black); grid-column: span 2; display: flex; align-items: center; justify-content: space-between; padding: 28px 36px; }
+.stat-card .num {
+  font-family: 'Montserrat', sans-serif; font-weight: 900;
+  font-size: 48px; color: var(--black); line-height: 1; letter-spacing: -2px;
+}
+.stat-card.accent .num { color: var(--white); font-size: 40px; }
+.stat-card .num sub { font-size: 22px; letter-spacing: 0; }
+.stat-card .label { font-size: 12px; color: var(--light); margin-top: 8px; font-weight: 500; }
+.stat-card.accent .label { color: rgba(255,255,255,0.5); margin-top: 0; }
+.stat-card.accent .accent-text { font-size: 14px; color: rgba(255,255,255,0.8); max-width: 280px; line-height: 1.7; }
+.stat-note { font-size: 10px; color: var(--light); margin-top: 4px; }
+
+/* SECTION COMMON */
+.section { padding: 96px 80px; max-width: 1280px; margin: 0 auto; }
+.sec-label {
+  font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 10px;
+  letter-spacing: 3px; color: var(--orange); margin-bottom: 14px; display: block;
+}
+.sec-title { font-size: 34px; font-weight: 900; color: var(--black); line-height: 1.3; margin-bottom: 14px; }
+.sec-desc { font-size: 14px; color: var(--mid); line-height: 1.9; max-width: 560px; margin-bottom: 56px; }
+.sec-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+.sec-header .sec-desc { margin-bottom: 0; }
+
+/* PROBLEM SECTION */
+.problem-wrap { background: var(--bg); }
+.problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); }
+.problem-card { background: var(--white); padding: 40px 32px; }
+.problem-card .icon { font-size: 28px; margin-bottom: 20px; }
+.problem-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+.problem-card p { font-size: 13px; color: var(--mid); line-height: 1.8; }
+.problem-card .before { 
+  font-size: 11px; font-weight: 700; color: var(--light); letter-spacing: 1px;
+  font-family: 'Montserrat', sans-serif; margin-bottom: 8px; display: block;
+}
+.arrow-section {
+  background: var(--bg); display: flex; align-items: center; justify-content: center;
+  padding: 32px; gap: 24px;
+}
+.arrow-section .arrow { font-size: 32px; color: var(--orange); }
+.arrow-section p { font-size: 14px; font-weight: 700; color: var(--black); }
+
+/* STRUCTURE / PAGE MAP */
+.pagemap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.page-item {
+  border: 1px solid var(--border); padding: 28px 24px;
+  position: relative; transition: border-color 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+.page-item:hover { border-color: var(--orange); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+.page-item.key { border-color: var(--orange); }
+.page-item.key::before {
+  content: 'KEY PAGE'; position: absolute; top: -1px; right: -1px;
+  background: var(--orange); color: white; font-size: 9px; font-weight: 700;
+  padding: 3px 8px; letter-spacing: 1px; font-family: 'Montserrat', sans-serif;
+}
+.page-item .pg-num {
+  font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 36px;
+  color: rgba(0,0,0,0.06); line-height: 1; margin-bottom: 12px; letter-spacing: -1px;
+}
+.page-item h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.page-item ul { list-style: none; }
+.page-item ul li { font-size: 12px; color: var(--mid); padding: 3px 0; padding-left: 12px; position: relative; }
+.page-item ul li::before { content: '–'; position: absolute; left: 0; color: var(--orange); }
+
+/* FLOW */
+.flow-wrap { background: var(--black); }
+.flow-wrap .sec-title { color: var(--white); }
+.flow-wrap .sec-desc { color: rgba(255,255,255,0.5); }
+.flow-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; }
+.flow-grid::before {
+  content: ''; position: absolute; top: 28px; left: 5%; right: 5%; height: 1px;
+  background: rgba(255,255,255,0.1);
+}
+.flow-item { padding: 0 16px; text-align: center; }
+.flow-num {
+  width: 56px; height: 56px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15); color: white;
+  font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px; position: relative; z-index: 1; background: var(--black);
+  transition: background 0.2s, border-color 0.2s;
+}
+.flow-item:hover .flow-num { background: var(--orange); border-color: var(--orange); }
+.flow-item h4 { font-size: 13px; font-weight: 700; color: white; margin-bottom: 8px; }
+.flow-item p { font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.7; }
+
+/* RESULTS PLACEHOLDER */
+.results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.result-placeholder {
+  border: 1.5px dashed var(--border); padding: 40px 32px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+  transition: border-color 0.2s;
+}
+.result-placeholder:hover { border-color: var(--orange); }
+.result-placeholder .ph-tag {
+  background: var(--bg); font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+  color: var(--light); padding: 4px 10px; font-family: 'Montserrat', sans-serif;
+}
+.result-placeholder .ph-num {
+  font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 52px;
+  color: var(--border); line-height: 1; letter-spacing: -2px;
+}
+.result-placeholder .ph-label { font-size: 13px; color: var(--light); }
+.result-placeholder .ph-note {
+  font-size: 11px; color: var(--orange); font-weight: 600;
+  border: 1px solid rgba(232,68,10,0.3); padding: 4px 10px;
+}
+
+/* CTA */
+.cta-section {
+  background: var(--white); border-top: 1px solid var(--border);
+  text-align: center; padding: 80px;
+}
+.cta-section .sec-title { font-size: 28px; margin-bottom: 12px; }
+.cta-section .sec-desc { margin: 0 auto 36px; }
+.cta-btns { display: flex; gap: 14px; justify-content: center; }
+
+/* FOOTER */
+footer {
+  background: var(--black); padding: 40px 80px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-logo { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 18px; letter-spacing: 3px; color: white; }
+footer p { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 48px 24px; min-height: auto; }
+  .hero::after { display: none; }
+  .section { padding: 64px 24px; }
+  .hero-right { grid-template-columns: 1fr 1fr; }
+  .problem-grid, .pagemap, .results-grid { grid-template-columns: 1fr; }
+  .flow-grid { grid-template-columns: 1fr 1fr; }
+  header { padding: 0 24px; }
+  nav { display: none; }
+  footer { flex-direction: column; gap: 12px; text-align: center; padding: 32px 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="banner"><span>RENEWAL IMAGE MOCK</span> — リニューアルイメージ。数値・実績は御社のデータに差し替えます。</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">KOERERU</div>
+  <nav>
+    <a href="#">実績・事例</a>
+    <a href="#">サービス</a>
+    <a href="#">会社情報</a>
+    <a href="#">コラム</a>
+  </nav>
+  <a href="#" class="header-cta">お問い合わせ</a>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Instagram Creator Support</div>
+    <h1>好きを、<br><em>ビジネスに</em><br>変える。</h1>
+    <p class="hero-desc">月間1,000万人が集まるInstagramファンコミュニティを運営するコエレルが、あなたの「好き」を継続できる仕事に変えるパートナーになります。</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-main">コエレルに相談する</a>
+      <a href="#" class="btn-ghost">活動事例を見る →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="num">1,000<sub>万+</sub></div>
+      <div class="label">月間リーチ人数</div>
+      <div class="stat-note">※100均チャンネル他、自社保有メディア合計</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">●●<sub>社+</sub></div>
+      <div class="label">累計支援企業数</div>
+      <div class="stat-note">※御社実績を記載</div>
+    </div>
+    <div class="stat-card accent">
+      <div>
+        <div class="num">●●<sub>%</sub></div>
+        <div class="label">平均エンゲージメント率</div>
+      </div>
+      <div class="accent-text">単なる広告枠ではなく、「ファンコミュニティ」だからこそ生まれる圧倒的な熱量と拡散力。</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM：現状の課題（先方の認識と合わせる） -->
+<div class="problem-wrap">
+  <div class="section">
+    <span class="sec-label">CURRENT ISSUES</span>
+    <h2 class="sec-title">こんなお悩みはありませんか？</h2>
+    <p class="sec-desc">コエレルに相談いただくインフルエンサー・クリエイターの方に多い悩みです。</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <span class="before">PROBLEM 01</span>
+        <div class="icon">📸</div>
+        <h3>フォロワーはいるのに<br>収益化できていない</h3>
+        <p>発信は続けているのに、案件依頼がこない。好きなことで稼ぐ方法が分からない。</p>
+      </div>
+      <div class="problem-card">
+        <span class="before">PROBLEM 02</span>
+        <div class="icon">🤝</div>
+        <h3>企業案件の進め方が<br>分からない</h3>
+        <p>はじめての企業コラボ、金額交渉や契約など、何をどうすればいいか不安がある。</p>
+      </div>
+      <div class="problem-card">
+        <span class="before">PROBLEM 03</span>
+        <div class="icon">📈</div>
+        <h3>もっと大きな仕事に<br>挑戦したい</h3>
+        <p>今の活動規模に限界を感じている。プロとして次のステージに進むきっかけが欲しい。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE STRUCTURE：提案するサイト構成 -->
+<div class="section">
+  <div class="sec-header">
+    <div>
+      <span class="sec-label">SITE STRUCTURE</span>
+      <h2 class="sec-title">リニューアル後のサイト構成案</h2>
+      <p class="sec-desc">「会社紹介」から「営業ツール」へ。問い合わせ・商談獲得を目的とした構成に再設計します。</p>
+    </div>
+  </div>
+  <div class="pagemap">
+    <div class="page-item key">
+      <div class="pg-num">01</div>
+      <h4>TOP / 訴求ページ</h4>
+      <ul>
+        <li>強み・実績の数値を前面に</li>
+        <li>ターゲット別の訴求メッセージ</li>
+        <li>複数のCTAボタン配置</li>
+        <li>導入事例へのリンク導線</li>
+      </ul>
+    </div>
+    <div class="page-item key">
+      <div class="pg-num">02</div>
+      <h4>実績・導入事例</h4>
+      <ul>
+        <li>業種・課題別に整理</li>
+        <li>Before/After形式で成果を提示</li>
+        <li>具体的な数値・期間を明記</li>
+        <li>事例から問い合わせへの導線</li>
+      </ul>
+    </div>
+    <div class="page-item">
+      <div class="pg-num">03</div>
+      <h4>サービス詳細</h4>
+      <ul>
+        <li>3サービスを明確に整理</li>
+        <li>料金目安・プロセスを明示</li>
+        <li>FAQ・よくある質問を追加</li>
+      </ul>
+    </div>
+    <div class="page-item">
+      <div class="pg-num">04</div>
+      <h4>会社情報 / コラム</h4>
+      <ul>
+        <li>代表メッセージをリデザイン</li>
+        <li>SNSノウハウのコラム発信</li>
+        <li>採用・メディア掲載情報</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS PLACEHOLDER -->
+<div style="background: var(--bg);">
+  <div class="section">
+    <span class="sec-label">RESULTS</span>
+    <h2 class="sec-title">支援実績</h2>
+    <p class="sec-desc">以下は実績カードの配置イメージです。御社が蓄積してきた支援データを、商談につながる「見せ方」に整理します。</p>
+    <div class="results-grid">
+      <div class="result-placeholder">
+        <span class="ph-tag">INSTAGRAM運用支援</span>
+        <div class="ph-num">●●倍</div>
+        <div class="ph-label">フォロワー増加率（●ヶ月）</div>
+        <div class="ph-note">← 御社実績データを配置</div>
+      </div>
+      <div class="result-placeholder">
+        <span class="ph-tag">インフルエンサー施策</span>
+        <div class="ph-num">●●%</div>
+        <div class="ph-label">問い合わせ増加率</div>
+        <div class="ph-note">← 御社実績データを配置</div>
+      </div>
+      <div class="result-placeholder">
+        <span class="ph-tag">メディアプロダクション</span>
+        <div class="ph-num">●●万</div>
+        <div class="ph-label">月間リーチ数</div>
+        <div class="ph-note">← 御社実績データを配置</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOW -->
+<div class="flow-wrap">
+  <div class="section">
+    <span class="sec-label">HOW WE WORK</span>
+    <h2 class="sec-title">支援の流れ</h2>
+    <p class="sec-desc">事業理解から伴走まで、一気通貫でサポートします。</p>
+    <div class="flow-grid">
+      <div class="flow-item">
+        <div class="flow-num">01</div>
+        <h4>無料相談</h4>
+        <p>課題・目標・現状をヒアリング</p>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">02</div>
+        <h4>戦略設計</h4>
+        <p>KPI・施策・アカウント方針を策定</p>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">03</div>
+        <h4>制作・実装</h4>
+        <p>コンテンツ設計・インフルエンサー選定</p>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">04</div>
+        <h4>運用・改善</h4>
+        <p>数値モニタリングと月次改善提案</p>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">05</div>
+        <h4>内製化支援</h4>
+        <p>マニュアル整備で自走を支援</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <span class="sec-label" style="display:block; margin-bottom:14px;">CONTACT</span>
+  <h2 class="sec-title">まず、話を聞かせてください。</h2>
+  <p class="sec-desc">「収益化したいけど何から始めればいいか分からない」でも大丈夫。あなたの発信スタイルや目標をヒアリングした上で、一緒に次のステップを考えます。</p>
+  <div class="cta-btns">
+    <a href="#" class="btn-main">コエレルに相談する</a>
+    <a href="#" class="btn-ghost">LINEで相談する →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">KOERERU</div>
+  <p>© 2024 KOERERU Inc. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
